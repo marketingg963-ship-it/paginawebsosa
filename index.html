@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi web - boostrap</title>
+    <!--<link rel = "stylesheet" href = "styles.css">-->
+    <link rel = "stylesheet" href="bootstrap.css">
+    <style>
+        /*Estilos para el modo oscuro */
+        .dark-mode{
+            background-color: beige !important;/*Fuerza a que se cambie el color de fondo a azul */
+            color:black;
+        }
+        .dark-mode .card{
+            background-color:rgb(232, 131, 8);
+            color: black;
+        }
+        .dark-mode .card-title,
+        .dar-mode h2,
+        .dar-mode h5{
+            color:brown !important;
+        }
+    </style>
+</head>
+
+<body id="body">
+    <header class="bg-dark text-white text-center py-5">
+        <h1 id="main-title">Bienvedidos a mi portafolio web</h1>
+        <p>Un espacio para mostar mi proyecto y habilidades</p>
+        <button class="btn btn-success me-2" onclick='cambiarColor()'>Cambiar Color</button>
+        <button class="btn btn-success me-2" onclick='cambiarTexto()'>Cambiar Texto</button>
+        <button class="btn btn-success me-2" onclick='cambiarTema()'>Cambiar modo</button>
+    </header>
+
+    <nav class="navbar navbar-expand-lg navbar-secondary bg-secondary sticky-top">
+        <div class = "container"> 
+            <a class="navbar-brand" href="index.html">Portafolio</a>
+            <button class = "navbar-toggler"type="button" data-bs-toggle="collapse" data-bs-target="collapse">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class = "navbar-nav ms-auto">
+                    <li class = "nav-item">
+                        <a href="#Inicio" class = "nav-link">Inicio</a>
+                    </li>
+                    <li class = "nav-item">
+                        <a href="#Acerca de" class = "nav-link">Acerca de</a>
+                    </li>
+                    <li class = "nav-item">
+                        <a href="#Proyectos" class = "nav-link">Proyectos</a>
+                    </li>
+                    <li class = "nav-item">
+                        <a href="#Contacto" class = "nav-link">Contacto</a>
+                    </li>
+                </ul>      
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-5">
+        <section id = "Inicio" class="mb-5">
+            <div class="text-center mb-4">
+                <img src="imagenes/blog2.jpg" alt="Foto de perfin del dessarrollor">
+                <P class="h5">¡HOLA! soy un programador web</P>
+            </div>
+            <p class="text-center"> Este es mi espacio personal donde comparto mi viaje en el desarrolo web. Explora mi proyecto web y no dudes en Contactarme</p>
+            
+            <section id="proyectos" class="mb-5">
+                <h2 class="text-center mb-4 text-primary">Mis Proyectos</h2>
+                <div class="row" id="proyectos-container">
+                </div>
+            </section>
+
+        
+
+        </section>
+        
+        <section id="Contacto">
+            <h2 class="text-center mb-4 text-primary">Contacto</h2>
+            <div class="row justify-content-center">
+                <div class="col-md-8"> 
+                    <p class="text-center lead">Puedes Contactarme a travez de:</p>
+                    <ul class="list-group list-group-flush text-center">
+                        <li class="list-group-item">Email:<a href="https://www.gmail.com">robinsosa150@gmail.com</a>
+                        </li>
+                        <li class="list-group-item">Numero:<a href="https://www.telefono.com">+51 970 462 804</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        <section>
+            
+        </section>
+    </main>
+<footer class="bg-dark text-white text-center py-3 mt5">
+    <p class="mb-0">&copy; Mi portafolio web. Todos los derechos reservados</p>
+</footer>
+     <script src="bootstrap.js"></script>
+
+
+
+  <script type="module">
+    import { proyectos } from './projects.js';
+    const proyectosContainer = document.getElementById('proyectos-container');
+    function cargarProyectos() {
+      proyectosContainer.innerHTML = ''; // Limpiar contenedor
+      proyectos.forEach(proyecto => {
+        const proyectoCard = `
+          <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card shadow-sm h-100">
+              <img src="${proyecto.imagen}" alt="${proyecto.titulo}" class="card-img-top"/>
+              <div class="card-body">
+                <h5 class="card-title">${proyecto.titulo}</h5>
+                <p class="card-text">${proyecto.descripcion}</p>
+                <a href="project.html?id=${proyecto.id}" class="btn btn-primary">Ver Proyecto</a>
+              </div>
+            </div>
+          </div>
+        `;
+        proyectosContainer.innerHTML += proyectoCard;
+      });
+    }
+    // Cargar los proyectos cuando el DOM esté listo
+    document.addEventListener('DOMContentLoaded', cargarProyectos);
+    //obtener el elemento del titulo principal por su id
+    const mainTitle = document.getElementById('main-title');
+    //Funcion para cambiar el color del titulo
+    function cambiarColor(){
+      mainTitle.style.color = "#30D214";
+    }
+    function cambiarTexto(){
+      mainTitle.textContent="¡Bienvenido a mi sitio web interactivo!";
+    }
+    const bodyElementos =document.getElementById('body');
+    function CambiarTema(){
+      //El método 'toggle' añade la clase si no existe, o la elimina si ya existe
+      bodyElementos.classList.toggle('dark-mode');
+    }
+    // Hacer las funciones accesibles globalmente si se llaman desde HTML inline
+    window.cambiarColor = cambiarColor;
+    window.cambiarTexto = cambiarTexto;
+    window.CambiarTema = CambiarTema;
+  </script>
+
+</body>
+</html>

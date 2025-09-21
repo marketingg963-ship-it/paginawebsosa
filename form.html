@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width= , initial-scale=1.0">
+    <title>Registro de proyectos</title>
+    <link rel="stylesheet" href="bootstrap.css">
+</head>
+<body>
+    <header class="bg-info text-white text-center py-4">
+        <h1 class="display-4">Registro de Proyectos</h1>
+    </header>
+    <main class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <form class="bg-ligth p-4 rounded shadow-sm" id="formularioProyectos" action="">
+                    <div class="mb-3">
+                        <label for="proyectoId" class="form-label">
+                            ID del proyecto
+                        </label>
+                        <input type="text" class="form-control" id="proyectoId" name="id" required>
+                        <span class="form-text">Debe ser unico y en minuscula(Ej: landig-page)</span>
+                    </div>
+                    <div class="mb-3">
+                        <label for="proyectoTitulo" class="form-label">
+                            Nombre del proyecto
+                        </label>
+                        <input type="text" class="form-control" id="titulo" name="titulo" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="proyectoDescripcion" class="form-label">
+                            Descripcion del proyecto
+                        </label>
+                        <textarea class="form-control" name="descripcion" id="descripcion" required rows="4"></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="proyectoURL" class="form-label">
+                            URL de la imagen 
+                        </label>
+                    <input type="url" class="form-control" id="imagen" name="imagen" required>      
+                    <span class="form-text">Utiliza una URL en Linea(Ej: https://verduras.jpg)</span>
+              
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="proyectoEnlace" class="form-label">
+                            Enlace del proyecto 
+                        </label>
+                    <input type="url" class="form-control" id="enlace" name="enlace" required>      
+                    <span class="form-text">Utiliza una URL en Linea(Ej: https://verduras.jpg)</span>              
+                    </div>
+
+                    <div class="mb-3">
+                    <input type="checkbox" class="form-check-input" id="proyectoActivo" name="activo" value="true"> 
+                     <label for="proyectoActivo" class="form-label">
+                            Proyecto Activo
+                        </label>        
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Registro Proyecto</button>
+                    <button type="reset" class="btn btn-secondary w-100 mt-2">Limpiar Formulario</button>
+                </form>
+                <div class="mt-4 text-center" id="response-message"></div>
+            </div>
+        </div>
+    </main>
+    <footer class="bg-dark text-white text-center py-3 mt-5">
+        <p class="mb-0">&copy;2025 Mi portafolio. Todos los derechos reservados</p>
+    </footer>
+    
+    <script src="bootstrap.bundle.min.js"></script>
+    <script src="form-handler.js" type="module"></script>
+    
+</body>
+</html> 
